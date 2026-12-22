@@ -15,10 +15,7 @@ export class PokeAPI {
     try {
       const cachedData = this.cache.get<ShallowLocations>(url);
 
-      if (cachedData) {
-        console.log("cache-hittttttttttttt");
-        return cachedData;
-      }
+      if (cachedData) return cachedData;
 
       const response = await fetch(url);
 

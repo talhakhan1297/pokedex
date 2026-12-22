@@ -9,10 +9,7 @@ export async function commandHelp(state: State): Promise<void> {
 
   const usageString = usageArray.join("\n");
 
-  console.log(`
-Welcome to the Pokedex!
-Usage:
-
-${usageString}
-    `);
+  console.log("Welcome to the Pokedex!");
+  console.log("Usage: \n");
+  console.log(usageString);
 }
