@@ -15,7 +15,8 @@ export function startREPL(state: State) {
 
     if (Object.hasOwn(state.commands, command)) {
       try {
-        await state.commands[command]!.callback(state);
+        const args = array.length > 1 ? [array[1]] : [];
+        await state.commands[command]!.callback(state, ...args);
       } catch (error) {
         if (error instanceof Error) {
           console.log(`${error.message}`);
