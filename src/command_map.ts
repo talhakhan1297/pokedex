@@ -16,7 +16,7 @@ export async function commandMapB(state: State): Promise<void> {
 async function mapUtil(state: State, url?: string): Promise<void> {
   const shallowLocations = await state.pokeAPI.fetchLocations(url);
 
-  shallowLocations.results.map((location) => console.log(location.name));
+  shallowLocations.results.forEach((location) => console.log(location.name));
 
   state.nextLocationsURL = shallowLocations.next;
   state.prevLocationsURL = shallowLocations.previous;
