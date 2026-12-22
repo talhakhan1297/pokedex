@@ -1,6 +1,7 @@
 import { createInterface, type Interface } from "readline";
 import { getCommands } from "./commands.js";
 import { PokeAPI } from "./pokeapi.js";
+import { PokeCache } from "./pokecache.js";
 
 export type CLICommand = {
   name: string;
@@ -25,7 +26,7 @@ export function initState(): State {
 
   const allCommands = getCommands();
 
-  const pokeAPI = new PokeAPI();
+  const pokeAPI = new PokeAPI(new PokeCache(300_000));
 
   return {
     interface: readLine,
