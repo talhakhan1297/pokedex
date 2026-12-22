@@ -5,7 +5,7 @@ import { State } from "./state.js";
 export function startREPL(state: State) {
   state.interface.prompt();
 
-  state.interface.on("line", (input) => {
+  state.interface.on("line", async (input) => {
     const array = cleanInput(input);
     if (array.length === 0) {
       state.interface.prompt();
@@ -14,7 +14,14 @@ export function startREPL(state: State) {
     const command = array[0];
 
     if (Object.hasOwn(state.commands, command)) {
-      state.commands[command]!.callback(state);
+      try {
+        await state.commands[command]!.callback(state);
+      } catch (error) {
+        if (error instanceof Error) {
+          console.log(`${error.message}`);
+        }
+        console.log("Unknown error");
+      }
     }
 
     state.interface.prompt();

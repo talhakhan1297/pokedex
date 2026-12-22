@@ -1,6 +1,6 @@
 import { State } from "./state.js";
 
-export function commandHelp(state: State) {
+export async function commandHelp(state: State): Promise<void> {
   const usageArray: string[] = [];
 
   for (const [_, command] of Object.entries(state.commands)) {
