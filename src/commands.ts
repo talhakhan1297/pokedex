@@ -1,6 +1,7 @@
+import { commandCatch } from "./command_catch.js";
 import { commandExit } from "./command_exit.js";
-import { commandHelp } from "./command_help.js";
 import { commandExplore } from "./command_explore.js";
+import { commandHelp } from "./command_help.js";
 import { commandMap, commandMapB } from "./command_map.js";
 import { CLICommand } from "./state.js";
 
@@ -33,6 +34,12 @@ export function getCommands(): Record<string, CLICommand> {
       description:
         "Takes location name as argument and displays the names of encountered pokemons in that location",
       callback: commandExplore,
+    },
+    catch: {
+      name: "catch",
+      description:
+        "It takes the name of a Pokemon as an argument and tries to catch it, success is random",
+      callback: commandCatch,
     },
   };
 }

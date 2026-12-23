@@ -59,6 +59,32 @@ export class PokeAPI {
     }
   }
 
+  async fetchPokemon(name: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${name}`;
+
+    try {
+      const cachedData = this.cache.get<Pokemon>(url);
+
+      if (cachedData) return cachedData;
+
+      const resp = await fetch(url);
+
+      if (!resp.ok) {
+        throw new Error(`${resp.status} ${resp.statusText}`);
+      }
+
+      const pokemon: Pokemon = await resp.json();
+
+      this.cache.add<Pokemon>(url, pokemon);
+
+      return pokemon;
+    } catch (e) {
+      throw new Error(
+        `Error fetching location '${name}': ${(e as Error).message}`,
+      );
+    }
+  }
+
   closeCache(): void {
     this.cache.stopReapLoop();
   }
@@ -125,4 +151,14 @@ export type Location = {
       };
     }[];
   }[];
+};
+
+export type Pokemon = {
+  id: number;
+  name: string;
+  base_experience: number;
+  height: number;
+  is_default: boolean;
+  order: number;
+  weight: number;
 };
