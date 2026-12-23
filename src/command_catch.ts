@@ -9,7 +9,7 @@ export async function commandCatch(
 
   const pokemonData = await state.pokeAPI.fetchPokemon(name);
 
-  const minXpNeededToCapture = pokemonData.base_experience / 2;
+  const minXpNeededToCapture = pokemonData.base_experience / 4;
   const xpApplied = getRandomInt(pokemonData.base_experience);
 
   if (xpApplied >= minXpNeededToCapture) {
