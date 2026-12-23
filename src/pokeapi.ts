@@ -161,4 +161,23 @@ export type Pokemon = {
   is_default: boolean;
   order: number;
   weight: number;
+  types: Type[];
+  stats: Stat[];
 };
+
+export interface Type {
+  slot: number;
+  type: {
+    name: string;
+    url: string;
+  };
+}
+
+export interface Stat {
+  base_stat: number;
+  effort: number;
+  stat: {
+    name: string;
+    url: string;
+  };
+}
